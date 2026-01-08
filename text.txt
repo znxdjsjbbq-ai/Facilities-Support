@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Call Centre Facilities Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+   body {
+       font-family: Arial, sans-serif;
+       background: #f4f6f8;
+       margin: 0;
+       padding: 20px;
+   }
+
+   header {
+       background: #0b5ed7;
+       color: white;
+       padding: 15px;
+       border-radius: 6px;
+       margin-bottom: 20px;
+   }
+
+   h1 {
+       margin: 0;
+       font-size: 22px;
+   }
+
+   select {
+       width: 100%;
+       padding: 12px;
+       font-size: 16px;
+       border-radius: 6px;
+       border: 1px solid #ccc;
+       margin-bottom: 20px;
+   }
+
+   .content {
+       background: white;
+       padding: 20px;
+       border-radius: 6px;
+       box-shadow: 0 0 5px rgba(0,0,0,0.1);
+   }
+
+   .label {
+       font-weight: bold;
+       margin-top: 10px;
+   }
+
+   .emergency {
+       color: #c0392b;
+       font-weight: bold;
+   }
+
+   footer {
+       margin-top: 20px;
+       font-size: 12px;
+       color: #666;
+       text-align: center;
+   }
+</style>
+</head>
+
+<body>
+
+<header>
+   <h1>Facilities Support Portal</h1>
+   <p>Call Centre Facilities Assistance</p>
+</header>
+
+<select id="facilitySelect" onchange="loadFacility()">
+   <option value="">-- Select a Facility Category --</option>
+   <option>Access control</option>
+   <option>Aircons</option>
+   <option>Alarms (Fire Escape Doors)</option>
+   <option>CCTV</option>
+   <option>Cleaners</option>
+   <option>Electrical</option>
+   <option>Fire Alarm</option>
+   <option>Fire fighting equipment</option>
+   <option>First aid</option>
+   <option>Generator</option>
+   <option>Kitchen</option>
+   <option>Lift</option>
+   <option>Locksmith</option>
+   <option>Boom gate</option>
+   <option>Maintenance schedule</option>
+   <option>Paint, floors, tiles</option>
+   <option>Pest control</option>
+   <option>Plumbing</option>
+   <option>Security</option>
+   <option>Smoke extractor</option>
+   <option>Snakes</option>
+   <option>UPS</option>
+   <option>Water tanks</option>
+</select>
+
+<div class="content" id="contentArea">
+   <p>Please select a category to view guidance.</p>
+</div>
+
+<footer>
+   Facilities Support | Internal Use Only
+</footer>
+
+<script>
+function loadFacility() {
+   const facility = document.getElementById("facilitySelect").value;
+   const content = document.getElementById("contentArea");
+
+   if (!facility) {
+       content.innerHTML = "<p>Please select a category.</p>";
+       return;
+   }
+
+   content.innerHTML = `
+       <h2>${facility}</h2>
+
+       <div class="label">Common Issues</div>
+       <ul>
+           <li>Fault reporting</li>
+           <li>Access or operational issues</li>
+           <li>Health & safety concerns</li>
+       </ul>
+
+       <div class="label">Employee Action</div>
+       <ul>
+           <li>Log ticket via facilities desk</li>
+           <li>Notify supervisor if operational impact</li>
+           <li>Escalate immediately if safety related</li>
+       </ul>
+
+       <div class="label emergency">Emergency Guidance</div>
+       <p>If there is immediate risk to people or operations, contact security or facilities management immediately.</p>
+
+       <div class="label">Facilities Contact</div>
+       <p>Email: facilities@company.co.za<br>
+       Extension: 1234</p>
+   `;
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Facilities Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+   font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+   background: #f2f4f7;
+   margin: 0;
+   padding: 15px;
+}
+
+header {
+   background: #0b5ed7;
+   color: white;
+   padding: 15px;
+   border-radius: 10px;
+   margin-bottom: 15px;
+}
+
+h1 {
+   margin: 0;
+   font-size: 20px;
+}
+
+select {
+   width: 100%;
+   padding: 14px;
+   font-size: 16px;
+   border-radius: 10px;
+   border: 1px solid #ccc;
+   margin-bottom: 15px;
+}
+
+.card {
+   background: white;
+   padding: 15px;
+   border-radius: 12px;
+   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+button {
+   width: 100%;
+   padding: 16px;
+   font-size: 16px;
+   border-radius: 12px;
+   border: none;
+   margin-top: 10px;
+   cursor: pointer;
+}
+
+.emergency {
+   background: #d93025;
+   color: white;
+}
+
+.ticket {
+   background: #188038;
+   color: white;
+}
+
+.info {
+   margin-top: 15px;
+   font-size: 14px;
+}
+
+.qr {
+   text-align: center;
+   margin-top: 15px;
+}
+
+.qr img {
+   width: 160px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+   <h1>Facilities Support Portal</h1>
+   <p>Tap → Select → Act</p>
+</header>
+
+<select id="facility" onchange="loadFacility()">
+<option value="">Select Facility Issue</option>
+<option>Access control</option>
+<option>Aircons</option>
+<option>Alarms (Fire Escape Doors)</option>
+<option>CCTV</option>
+<option>Cleaners</option>
+<option>Electrical</option>
+<option>Fire Alarm</option>
+<option>Fire fighting equipment</option>
+<option>First aid</option>
+<option>Generator</option>
+<option>Kitchen</option>
+<option>Lift</option>
+<option>Locksmith</option>
+<option>Boom gate</option>
+<option>Maintenance schedule</option>
+<option>Paint, floors, tiles</option>
+<option>Pest control</option>
+<option>Plumbing</option>
+<option>Security</option>
+<option>Smoke extractor</option>
+<option>Snakes</option>
+<option>UPS</option>
+<option>Water tanks</option>
+</select>
+
+<div id="output"></div>
+
+<script>
+function loadFacility() {
+   const facility = document.getElementById("facility").value;
+   if (!facility) return;
+
+   const url = window.location.origin + window.location.pathname + "?facility=" + encodeURIComponent(facility);
+
+   document.getElementById("output").innerHTML = `
+       <div class="card">
+           <h2>${facility}</h2>
+
+           <button class="emergency" onclick="emergency('${facility}')">
+               🚨 EMERGENCY – IMMEDIATE RISK
+           </button>
+
+           <button class="ticket" onclick="ticket('${facility}')">
+               📝 LOG NON-EMERGENCY TICKET
+           </button>
+
+           <div class="info">
+               <strong>Emergency:</strong> Risk to people, fire, power loss, security breach.<br><br>
+               <strong>Non-Emergency:</strong> Faults, discomfort, maintenance requests.
+           </div>
+
+           <div class="qr">
+               <p><strong>QR Code for this area</strong></p>
+               <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}">
+               <p>Scan to report ${facility}</p>
+           </div>
+       </div>
+   `;
+}
+
+function emergency(facility) {
+   alert(
+       "EMERGENCY ACTION\\n\\n" +
+       "• Contact Security immediately\\n" +
+       "• Call Facilities Manager\\n" +
+       "• Evacuate if required\\n\\n" +
+       "Issue: " + facility
+   );
+}
+
+function ticket(facility) {
+   window.location.href =
+       "mailto:facilities@company.co.za" +
+       "?subject=Facilities Request – " + encodeURIComponent(facility) +
+       "&body=Facility:%20" + encodeURIComponent(facility) +
+       "%0ALocation:%20%0ADescription:%20";
+}
+</script>
+
+</body>
+</html>
+
+.whatsapp {
+   background: #25D366;
+   color: white;
+}
+
+<button class="whatsapp" onclick="whatsapp('${facility}')">
+   💬 WHATSAPP FACILITIES
+</button>
+
+function whatsapp(facility) {
+   const phone = "278XXXXXXXX"; // Facilities / Security WhatsApp
+   const message =
+       "FACILITIES ALERT%0A%0A" +
+       "Issue: " + encodeURIComponent(facility) + "%0A" +
+       "Location: %0A" +
+       "Urgency: %0A" +
+       "Description: %0A";
+
+   window.location.href =
+       "https://wa.me/" + phone + "?text=" + message;
+}
+
+<button class="whatsapp" onclick="whatsapp('${facility}')">
+   💬 WHATSAPP FACILITIES (Facilities Use Only)
+</button>
+
+function whatsapp(facility) {
+   const phone = "27824335554"; // Facilities Team WhatsApp
+
+   const message =
+       "FACILITIES ESCALATION%0A%0A" +
+       "Issue Type: " + encodeURIComponent(facility) + "%0A" +
+       "Location: %0A" +
+       "Urgency: Emergency / Non-Emergency%0A" +
+       "Reported By: Facilities / Security%0A%0A" +
+       "Description:%0A";
+
+   window.location.href =
+       "https://wa.me/" + phone + "?text=" + message;
+}
+
+<div class="info">
+   <strong>⚠️ Notice:</strong><br>
+   WhatsApp escalation is for <strong>Facilities & Security teams only</strong>.<br>
+   Agents must log issues via supervisors or ticketing.
+</div>
+
+<select id="role">
+   <option value="">Select Your Name (Facilities)</option>
+   <option>Chris</option>
+   <option>Lee</option>
+   <option>Vuyiswa</option>
+   <option>Pam</option>
+   <option>Nkululeko</option>
+   <option>Paulos</option>
+   <option>Massango</option>
+   <option>Lulama</option>
+   <option>Nomi</option>
+   <option>Linamandla</option>
+</select>
+
+<div class="card" style="margin-top:15px;">
+   <h3>Activity Log (This Device)</h3>
+   <div id="log"></div>
+</div>
+
+function getRole() {
+   const role = document.getElementById("role").value;
+   if (!role) {
+       alert("Please select your name (Facilities team).");
+       return null;
+   }
+   return role;
+}
+
+function logAction(role, facility, action) {
+   const log = JSON.parse(localStorage.getItem("facilitiesLog")) || [];
+   log.unshift({
+       time: new Date().toLocaleString(),
+       role,
+       facility,
+       action
+   });
+   localStorage.setItem("facilitiesLog", JSON.stringify(log));
+   renderLog();
+}
+
+function renderLog() {
+   const log = JSON.parse(localStorage.getItem("facilitiesLog")) || [];
+   const div = document.getElementById("log");
+
+   if (log.length === 0) {
+       div.innerHTML = "<p>No activity logged.</p>";
+       return;
+   }
+
+   div.innerHTML = log.slice(0,10).map(l =>
+       `<p><strong>${l.time}</strong><br>
+       ${l.role} – ${l.facility}<br>
+       Action: ${l.action}</p><hr>`
+   ).join("");
+}
+
+function whatsapp(facility) {
+   const role = getRole();
+   if (!role) return;
+
+   logAction(role, facility, "WhatsApp Escalation");
+
+   const phone = "27824335554";
+   const message =
+       "FACILITIES ESCALATION%0A%0A" +
+       "Issue: " + encodeURIComponent(facility) + "%0A" +
+       "Reported By: " + encodeURIComponent(role) + "%0A" +
+       "Location: %0A" +
+       "Urgency: %0A%0A" +
+       "Description:%0A";
+
+   window.location.href =
+       "https://wa.me/" + phone + "?text=" + message;
+}
+
+function emergency(facility) {
+   const role = getRole();
+   if (!role) return;
+
+   logAction(role, facility, "Emergency Button");
+
+   alert(
+       "EMERGENCY ACTION\n\n" +
+       "• Contact Security immediately\n" +
+       "• Evacuate if required\n\n" +
+       "Issue: " + facility + "\n" +
+       "Reported by: " + role
+   );
+}
+
+function ticket(facility) {
+   const role = getRole();
+   if (!role) return;
+
+   logAction(role, facility, "Ticket Logged");
+
+   window.location.href =
+       "mailto:facilities@company.co.za" +
+       "?subject=Facilities Request – " + encodeURIComponent(facility) +
+       "&body=Reported By: " + encodeURIComponent(role) +
+       "%0AFacility: " + encodeURIComponent(facility) +
+       "%0ALocation:%20%0ADescription:%20";
+}
+
+window.onload = renderLog;
